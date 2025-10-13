@@ -13,6 +13,7 @@ import { useEditMode } from '@/contexts/EditModeContext';
 
 const Index = () => {
   const [showAdminLogin, setShowAdminLogin] = useState(false);
+  const [profileImageUrl, setProfileImageUrl] = useState<string>('');
   const { isAuthenticated } = useEditMode();
 
   return (
@@ -32,7 +33,7 @@ const Index = () => {
 
       {showAdminLogin && <AdminLogin onClose={() => setShowAdminLogin(false)} />}
       
-      {isAuthenticated && <EditModeIndicator />}
+      {isAuthenticated && <EditModeIndicator onImageUpdate={setProfileImageUrl} />}
 
       {/* Floating Admin Access Button (only if not authenticated) */}
       {!isAuthenticated && (

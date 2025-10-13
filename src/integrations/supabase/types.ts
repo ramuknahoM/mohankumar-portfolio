@@ -14,7 +14,95 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      portfolio_content: {
+        Row: {
+          content_data: Json
+          content_type: string
+          created_at: string | null
+          id: string
+          resume_version_id: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          content_data: Json
+          content_type: string
+          created_at?: string | null
+          id?: string
+          resume_version_id?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          content_data?: Json
+          content_type?: string
+          created_at?: string | null
+          id?: string
+          resume_version_id?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_content_resume_version_id_fkey"
+            columns: ["resume_version_id"]
+            isOneToOne: false
+            referencedRelation: "resume_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profile_images: {
+        Row: {
+          id: string
+          image_url: string
+          is_active: boolean | null
+          uploaded_at: string | null
+        }
+        Insert: {
+          id?: string
+          image_url: string
+          is_active?: boolean | null
+          uploaded_at?: string | null
+        }
+        Update: {
+          id?: string
+          image_url?: string
+          is_active?: boolean | null
+          uploaded_at?: string | null
+        }
+        Relationships: []
+      }
+      resume_versions: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          parsed_data: Json
+          pdf_url: string | null
+          uploaded_at: string | null
+          version_name: string
+          version_number: number
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          parsed_data: Json
+          pdf_url?: string | null
+          uploaded_at?: string | null
+          version_name: string
+          version_number: number
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          parsed_data?: Json
+          pdf_url?: string | null
+          uploaded_at?: string | null
+          version_name?: string
+          version_number?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

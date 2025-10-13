@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-type Theme = 'tech-minimalist' | 'developer-dark' | 'professional-light';
+type Theme = 'tech-minimalist' | 'developer-dark' | 'professional-light' | 'code-studio';
 
 interface ThemeContextType {
   theme: Theme;
@@ -30,6 +30,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       document.documentElement.setAttribute('data-theme', 'developer-dark');
     } else if (theme === 'professional-light') {
       document.documentElement.setAttribute('data-theme', 'professional-light');
+    } else if (theme === 'code-studio') {
+      document.documentElement.setAttribute('data-theme', 'code-studio');
     } else if (theme === 'tech-minimalist') {
       // Default theme, no special attributes needed
       document.documentElement.classList.add('dark');
