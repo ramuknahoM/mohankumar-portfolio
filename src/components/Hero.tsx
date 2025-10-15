@@ -51,6 +51,13 @@ export const Hero = () => {
           <div className="flex flex-wrap gap-4 justify-center mb-12 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
             <Button 
               size="lg" 
+              onClick={() => window.location.href = '/resume-assistant'}
+              className="bg-gradient-primary text-primary-foreground hover:shadow-glow transition-all duration-300 hover:scale-105"
+            >
+              Smart Resume Assistant
+            </Button>
+            <Button 
+              size="lg" 
               onClick={() => scrollToSection('projects')}
               className="bg-gradient-primary text-primary-foreground hover:shadow-glow transition-all duration-300 hover:scale-105"
             >

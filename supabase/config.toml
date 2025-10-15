@@ -1,1 +1,4 @@
 project_id = "hiklalsgctpbqjgnmjub"
+
+[functions.analyze-job-match]
+verify_jwt = false
