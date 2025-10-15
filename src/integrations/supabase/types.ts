@@ -20,24 +20,30 @@ export type Database = {
           content_type: string
           created_at: string | null
           id: string
+          is_public: boolean | null
           resume_version_id: string | null
           updated_at: string | null
+          user_id: string | null
         }
         Insert: {
           content_data: Json
           content_type: string
           created_at?: string | null
           id?: string
+          is_public?: boolean | null
           resume_version_id?: string | null
           updated_at?: string | null
+          user_id?: string | null
         }
         Update: {
           content_data?: Json
           content_type?: string
           created_at?: string | null
           id?: string
+          is_public?: boolean | null
           resume_version_id?: string | null
           updated_at?: string | null
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -55,18 +61,21 @@ export type Database = {
           image_url: string
           is_active: boolean | null
           uploaded_at: string | null
+          user_id: string | null
         }
         Insert: {
           id?: string
           image_url: string
           is_active?: boolean | null
           uploaded_at?: string | null
+          user_id?: string | null
         }
         Update: {
           id?: string
           image_url?: string
           is_active?: boolean | null
           uploaded_at?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -75,9 +84,11 @@ export type Database = {
           created_at: string | null
           id: string
           is_active: boolean | null
+          is_public: boolean | null
           parsed_data: Json
           pdf_url: string | null
           uploaded_at: string | null
+          user_id: string | null
           version_name: string
           version_number: number
         }
@@ -85,9 +96,11 @@ export type Database = {
           created_at?: string | null
           id?: string
           is_active?: boolean | null
+          is_public?: boolean | null
           parsed_data: Json
           pdf_url?: string | null
           uploaded_at?: string | null
+          user_id?: string | null
           version_name: string
           version_number: number
         }
@@ -95,11 +108,34 @@ export type Database = {
           created_at?: string | null
           id?: string
           is_active?: boolean | null
+          is_public?: boolean | null
           parsed_data?: Json
           pdf_url?: string | null
           uploaded_at?: string | null
+          user_id?: string | null
           version_name?: string
           version_number?: number
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -108,10 +144,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -238,6 +280,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
