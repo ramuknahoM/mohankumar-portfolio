@@ -1,51 +1,79 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { User } from '@supabase/supabase-js';
 
 interface EditModeContextType {
   isEditMode: boolean;
   isAuthenticated: boolean;
-  authenticate: (password: string) => boolean;
+  isAdmin: boolean;
+  user: User | null;
   toggleEditMode: () => void;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 const EditModeContext = createContext<EditModeContextType | undefined>(undefined);
 
-const ADMIN_PASSWORD = 'portfolio2025'; // In production, use secure authentication
-
 export const EditModeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isEditMode, setIsEditMode] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const authStatus = sessionStorage.getItem('portfolio-auth');
-    if (authStatus === 'authenticated') {
-      setIsAuthenticated(true);
-    }
+    // Check current session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        checkAdminRole(session.user.id);
+      }
+    });
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        checkAdminRole(session.user.id);
+      } else {
+        setIsAdmin(false);
+        setIsEditMode(false);
+      }
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
-  const authenticate = (password: string): boolean => {
-    if (password === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
-      sessionStorage.setItem('portfolio-auth', 'authenticated');
-      return true;
-    }
-    return false;
+  const checkAdminRole = async (userId: string) => {
+    const { data } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .maybeSingle();
+    
+    setIsAdmin(!!data);
   };
 
   const toggleEditMode = () => {
-    if (isAuthenticated) {
+    if (user && isAdmin) {
       setIsEditMode(!isEditMode);
     }
   };
 
-  const logout = () => {
-    setIsAuthenticated(false);
+  const logout = async () => {
+    await supabase.auth.signOut();
     setIsEditMode(false);
-    sessionStorage.removeItem('portfolio-auth');
+    setIsAdmin(false);
+    setUser(null);
   };
 
   return (
-    <EditModeContext.Provider value={{ isEditMode, isAuthenticated, authenticate, toggleEditMode, logout }}>
+    <EditModeContext.Provider value={{ 
+      isEditMode, 
+      isAuthenticated: !!user, 
+      isAdmin,
+      user,
+      toggleEditMode, 
+      logout 
+    }}>
       {children}
     </EditModeContext.Provider>
   );

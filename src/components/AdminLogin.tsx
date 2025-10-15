@@ -1,29 +1,18 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
-import { useEditMode } from '@/contexts/EditModeContext';
 import { Lock, X } from 'lucide-react';
-import { toast } from 'sonner';
 
 interface AdminLoginProps {
   onClose: () => void;
 }
 
 export const AdminLogin = ({ onClose }: AdminLoginProps) => {
-  const [password, setPassword] = useState('');
-  const { authenticate } = useEditMode();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (authenticate(password)) {
-      toast.success('Authentication successful! Edit mode enabled.');
-      onClose();
-    } else {
-      toast.error('Invalid password. Please try again.');
-      setPassword('');
-    }
+  const handleSignIn = () => {
+    navigate('/auth');
+    onClose();
   };
 
   return (
@@ -35,8 +24,8 @@ export const AdminLogin = ({ onClose }: AdminLoginProps) => {
               <Lock className="w-6 h-6 text-primary-foreground" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-foreground">Admin Login</h2>
-              <p className="text-sm text-muted-foreground">Enter password to access edit mode</p>
+              <h2 className="text-2xl font-bold text-foreground">Authentication Required</h2>
+              <p className="text-sm text-muted-foreground">Sign in to access admin features</p>
             </div>
           </div>
           <button
@@ -48,37 +37,26 @@ export const AdminLogin = ({ onClose }: AdminLoginProps) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Input
-              type="password"
-              placeholder="Enter admin password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full"
-              autoFocus
-            />
-            <p className="text-xs text-muted-foreground mt-2">
-              Default password: <code className="text-primary">portfolio2025</code>
-            </p>
-          </div>
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            You need to be signed in with an admin account to access portfolio management features.
+          </p>
 
           <div className="flex gap-3">
             <Button
-              type="submit"
+              onClick={handleSignIn}
               className="flex-1 bg-gradient-primary text-primary-foreground hover:shadow-glow"
             >
-              Authenticate
+              Go to Sign In
             </Button>
             <Button
-              type="button"
               variant="outline"
               onClick={onClose}
             >
               Cancel
             </Button>
           </div>
-        </form>
+        </div>
       </Card>
     </div>
   );

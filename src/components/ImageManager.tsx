@@ -1,10 +1,54 @@
 import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Image as ImageIcon, Upload, Loader2, CheckCircle2 } from 'lucide-react';
+import { Image as ImageIcon, Loader2, CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+
+interface ImageGridItemProps {
+  image: ProfileImage;
+  onSetActive: (id: string, path: string) => void;
+}
+
+const ImageGridItem = ({ image, onSetActive }: ImageGridItemProps) => {
+  const [signedUrl, setSignedUrl] = useState<string>('');
+
+  useEffect(() => {
+    const getSignedUrl = async () => {
+      const { data } = await supabase.storage
+        .from('profile-images')
+        .createSignedUrl(image.image_url, 3600);
+      
+      if (data?.signedUrl) {
+        setSignedUrl(data.signedUrl);
+      }
+    };
+
+    getSignedUrl();
+  }, [image.image_url]);
+
+  if (!signedUrl) return null;
+
+  return (
+    <div
+      className={`relative aspect-square rounded-lg overflow-hidden border-2 ${
+        image.is_active ? 'border-primary' : 'border-border'
+      } cursor-pointer transition-all hover:scale-105`}
+      onClick={() => onSetActive(image.id, image.image_url)}
+    >
+      <img
+        src={signedUrl}
+        alt="Profile"
+        className="w-full h-full object-cover"
+      />
+      {image.is_active && (
+        <div className="absolute top-2 right-2 bg-primary rounded-full p-1">
+          <CheckCircle2 className="w-4 h-4 text-primary-foreground" />
+        </div>
+      )}
+    </div>
+  );
+};
 
 interface ProfileImage {
   id: string;
@@ -24,9 +68,13 @@ export const ImageManager = ({ onImageUpdate }: ImageManagerProps) => {
 
   const fetchImages = async () => {
     try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
       const { data, error } = await supabase
         .from('profile_images')
         .select('*')
+        .eq('user_id', user.id)
         .order('uploaded_at', { ascending: false });
 
       if (error) throw error;
@@ -34,8 +82,15 @@ export const ImageManager = ({ onImageUpdate }: ImageManagerProps) => {
       setImages(data || []);
       const active = data?.find(img => img.is_active);
       if (active) {
-        setActiveImageUrl(active.image_url);
-        onImageUpdate(active.image_url);
+        // Get signed URL for active image
+        const { data: signedData } = await supabase.storage
+          .from('profile-images')
+          .createSignedUrl(active.image_url, 3600);
+        
+        if (signedData?.signedUrl) {
+          setActiveImageUrl(signedData.signedUrl);
+          onImageUpdate(signedData.signedUrl);
+        }
       }
     } catch (error) {
       console.error('Error fetching images:', error);
@@ -58,28 +113,34 @@ export const ImageManager = ({ onImageUpdate }: ImageManagerProps) => {
     setUploading(true);
 
     try {
-      const fileName = `profile-${Date.now()}.${file.name.split('.').pop()}`;
+      // Get current user
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        toast.error('You must be signed in to upload');
+        setUploading(false);
+        return;
+      }
+
+      const fileName = `${user.id}/profile-${Date.now()}.${file.name.split('.').pop()}`;
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from('profile-images')
         .upload(fileName, file);
 
       if (uploadError) throw uploadError;
 
-      const { data: { publicUrl } } = supabase.storage
-        .from('profile-images')
-        .getPublicUrl(fileName);
-
-      // Deactivate all previous images
+      // Deactivate all previous images for this user
       await supabase
         .from('profile_images')
         .update({ is_active: false })
+        .eq('user_id', user.id)
         .eq('is_active', true);
 
-      // Insert new image
+      // Insert new image with user_id
       const { error: insertError } = await supabase
         .from('profile_images')
         .insert({
-          image_url: publicUrl,
+          user_id: user.id,
+          image_url: fileName,
           is_active: true
         });
 
@@ -95,12 +156,16 @@ export const ImageManager = ({ onImageUpdate }: ImageManagerProps) => {
     }
   };
 
-  const handleSetActive = async (imageId: string, imageUrl: string) => {
+  const handleSetActive = async (imageId: string, imagePath: string) => {
     try {
-      // Deactivate all images
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      // Deactivate all images for this user
       await supabase
         .from('profile_images')
         .update({ is_active: false })
+        .eq('user_id', user.id)
         .eq('is_active', true);
 
       // Activate selected image
@@ -111,9 +176,16 @@ export const ImageManager = ({ onImageUpdate }: ImageManagerProps) => {
 
       if (error) throw error;
 
-      toast.success('Profile image updated!');
-      setActiveImageUrl(imageUrl);
-      onImageUpdate(imageUrl);
+      // Get signed URL for the newly active image
+      const { data: signedData } = await supabase.storage
+        .from('profile-images')
+        .createSignedUrl(imagePath, 3600);
+      
+      if (signedData?.signedUrl) {
+        toast.success('Profile image updated!');
+        setActiveImageUrl(signedData.signedUrl);
+        onImageUpdate(signedData.signedUrl);
+      }
       fetchImages();
     } catch (error) {
       console.error('Update error:', error);
@@ -142,24 +214,11 @@ export const ImageManager = ({ onImageUpdate }: ImageManagerProps) => {
 
         <div className="grid grid-cols-3 gap-3">
           {images.map((image) => (
-            <div
+            <ImageGridItem
               key={image.id}
-              className={`relative aspect-square rounded-lg overflow-hidden border-2 ${
-                image.is_active ? 'border-primary' : 'border-border'
-              } cursor-pointer transition-all hover:scale-105`}
-              onClick={() => handleSetActive(image.id, image.image_url)}
-            >
-              <img
-                src={image.image_url}
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-              {image.is_active && (
-                <div className="absolute top-2 right-2 bg-primary rounded-full p-1">
-                  <CheckCircle2 className="w-4 h-4 text-primary-foreground" />
-                </div>
-              )}
-            </div>
+              image={image}
+              onSetActive={handleSetActive}
+            />
           ))}
         </div>
       </div>

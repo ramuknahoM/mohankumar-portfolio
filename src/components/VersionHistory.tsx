@@ -24,9 +24,16 @@ export const VersionHistory = ({ onVersionChange }: VersionHistoryProps) => {
 
   const fetchVersions = async () => {
     try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        setLoading(false);
+        return;
+      }
+
       const { data, error } = await supabase
         .from('resume_versions')
         .select('*')
+        .eq('user_id', user.id)
         .order('version_number', { ascending: false });
 
       if (error) throw error;
@@ -45,10 +52,14 @@ export const VersionHistory = ({ onVersionChange }: VersionHistoryProps) => {
 
   const handleRestoreVersion = async (versionId: string) => {
     try {
-      // Deactivate all versions
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      // Deactivate all versions for this user
       await supabase
         .from('resume_versions')
         .update({ is_active: false })
+        .eq('user_id', user.id)
         .eq('is_active', true);
 
       // Activate selected version
@@ -118,7 +129,14 @@ export const VersionHistory = ({ onVersionChange }: VersionHistoryProps) => {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => window.open(version.pdf_url!, '_blank')}
+                      onClick={async () => {
+                        const { data } = await supabase.storage
+                          .from('resumes')
+                          .createSignedUrl(version.pdf_url!, 3600);
+                        if (data?.signedUrl) {
+                          window.open(data.signedUrl, '_blank');
+                        }
+                      }}
                     >
                       <Download className="w-4 h-4" />
                     </Button>

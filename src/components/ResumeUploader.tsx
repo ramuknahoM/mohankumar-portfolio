@@ -34,17 +34,26 @@ export const ResumeUploader = ({ onUploadComplete }: ResumeUploaderProps) => {
     setUploading(true);
 
     try {
-      // Get the next version number
+      // Get current user
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        toast.error('You must be signed in to upload');
+        setUploading(false);
+        return;
+      }
+
+      // Get the next version number for this user
       const { data: versions } = await supabase
         .from('resume_versions')
         .select('version_number')
+        .eq('user_id', user.id)
         .order('version_number', { ascending: false })
         .limit(1);
 
       const nextVersion = versions && versions.length > 0 ? versions[0].version_number + 1 : 1;
 
-      // Upload PDF to storage
-      const fileName = `resume-v${nextVersion}-${Date.now()}.pdf`;
+      // Upload PDF to storage with user folder
+      const fileName = `${user.id}/resume-v${nextVersion}-${Date.now()}.pdf`;
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from('resumes')
         .upload(fileName, file);
@@ -64,19 +73,21 @@ export const ResumeUploader = ({ onUploadComplete }: ResumeUploaderProps) => {
         fileSize: file.size
       };
 
-      // Deactivate all previous versions
+      // Deactivate all previous versions for this user
       await supabase
         .from('resume_versions')
         .update({ is_active: false })
+        .eq('user_id', user.id)
         .eq('is_active', true);
 
-      // Insert new version
+      // Insert new version with user_id
       const { error: insertError } = await supabase
         .from('resume_versions')
         .insert({
+          user_id: user.id,
           version_number: nextVersion,
           version_name: `Version ${nextVersion}`,
-          pdf_url: publicUrl,
+          pdf_url: fileName,
           is_active: true,
           parsed_data: parsedData
         });

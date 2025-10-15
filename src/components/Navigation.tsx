@@ -126,17 +126,11 @@ export const Navigation = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => {
-                  const password = prompt('Enter admin password:');
-                  if (password) {
-                    const { authenticate } = useEditMode();
-                    authenticate(password);
-                  }
-                }}
+                onClick={() => window.location.href = '/auth'}
                 className="gap-2"
               >
                 <Lock className="w-4 h-4" />
-                Admin
+                Sign In
               </Button>
             )}
           </div>
