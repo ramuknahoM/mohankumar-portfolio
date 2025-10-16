@@ -1,8 +1,10 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export const Contact = () => {
+  const { ref, isVisible } = useScrollAnimation();
   const contactInfo = [
     {
       icon: Mail,
@@ -38,13 +40,13 @@ export const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-24 bg-gradient-secondary">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
+    <section id="contact" className="py-24 relative" ref={ref}>
+      <div className="container mx-auto px-4">
+        <div className={`max-w-4xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-              Get In Touch
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="gradient-text">Get In Touch</span>
             </h2>
             <p className="text-xl text-muted-foreground">
               Let's discuss how we can work together
@@ -56,7 +58,8 @@ export const Contact = () => {
             {contactInfo.map((info, index) => (
               <Card 
                 key={index}
-                className="p-6 border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-glow transition-all duration-300 hover:scale-105 group text-center"
+                className="glass hover-lift hover-glow-primary group text-center p-6"
+                style={{ background: 'var(--gradient-card)' }}
               >
                 <div className="mb-4 mx-auto p-3 rounded-xl bg-gradient-primary w-fit group-hover:animate-glow-pulse">
                   <info.icon className="w-6 h-6 text-primary-foreground" />
@@ -79,7 +82,7 @@ export const Contact = () => {
           </div>
 
           {/* CTA Card */}
-          <Card className="p-8 border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-glow transition-all duration-300 text-center">
+          <Card className="glass hover-glow-primary p-8 text-center" style={{ background: 'var(--gradient-card)' }}>
             <div className="max-w-2xl mx-auto">
               <h3 className="text-2xl font-bold text-foreground mb-4">
                 Ready to start a project?

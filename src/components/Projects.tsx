@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ExternalLink, Code } from 'lucide-react';
+import { Code } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export const Projects = () => {
   const projects = [
@@ -66,14 +66,16 @@ export const Projects = () => {
     }
   ];
 
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
-    <section id="projects" className="py-24 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
+    <section id="projects" className="py-24 relative" ref={ref}>
+      <div className="container mx-auto px-4">
+        <div className={`max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-              Featured Projects
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="gradient-text">Featured Projects</span>
             </h2>
             <p className="text-xl text-muted-foreground">
               Transforming ideas into production-ready solutions
@@ -85,7 +87,11 @@ export const Projects = () => {
             {projects.map((project, index) => (
               <Card 
                 key={index}
-                className="p-6 border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-glow transition-all duration-300 hover:scale-105 group flex flex-col"
+                className="glass hover-lift hover-glow-primary group cursor-pointer flex flex-col"
+                style={{ 
+                  animationDelay: `${index * 0.1}s`,
+                  background: 'var(--gradient-card)'
+                }}
               >
                 {/* Project Header */}
                 <div className="mb-4">
@@ -129,17 +135,6 @@ export const Projects = () => {
                   </ul>
                 </div>
 
-                {/* Action Button */}
-                <div className="mt-4 pt-4 border-t border-border/50">
-                  <Button 
-                    variant="ghost" 
-                    className="w-full group-hover:bg-primary/10 group-hover:text-primary transition-all"
-                    size="sm"
-                  >
-                    View Details
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </Button>
-                </div>
               </Card>
             ))}
           </div>

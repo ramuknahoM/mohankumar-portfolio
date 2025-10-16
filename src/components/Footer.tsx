@@ -4,14 +4,14 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-card border-t border-border/50">
-      <div className="container mx-auto px-6 py-12">
+    <footer className="glass border-t border-border/50" style={{ background: 'var(--gradient-card)' }}>
+      <div className="container mx-auto px-4 py-12">
         <div className="max-w-6xl mx-auto">
           {/* Main Footer Content */}
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             {/* Brand */}
             <div>
-              <h3 className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-3">
+              <h3 className="text-2xl font-bold gradient-text mb-3">
                 Mohankumar N
               </h3>
               <p className="text-sm text-muted-foreground">

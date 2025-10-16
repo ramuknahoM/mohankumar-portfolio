@@ -1,7 +1,9 @@
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export const Skills = () => {
+  const { ref, isVisible } = useScrollAnimation();
   const skillCategories = [
     {
       category: 'Frontend',
@@ -26,13 +28,13 @@ export const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-24 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
+    <section id="skills" className="py-24 relative" ref={ref}>
+      <div className="container mx-auto px-4">
+        <div className={`max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-              Skills & Expertise
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="gradient-text">Skills & Expertise</span>
             </h2>
             <p className="text-xl text-muted-foreground">
               Technologies I work with to build exceptional solutions
@@ -44,7 +46,11 @@ export const Skills = () => {
             {skillCategories.map((category, index) => (
               <Card 
                 key={index}
-                className="p-6 border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-glow transition-all duration-300 hover:scale-105"
+                className="glass hover-lift hover-glow-primary group cursor-pointer p-6"
+                style={{ 
+                  animationDelay: `${index * 0.1}s`,
+                  background: 'var(--gradient-card)'
+                }}
               >
                 <h3 className="text-xl font-semibold mb-4 text-primary">
                   {category.category}

@@ -1,7 +1,9 @@
 import { Card } from '@/components/ui/card';
 import { Calendar, Building2 } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export const Experience = () => {
+  const { ref, isVisible } = useScrollAnimation();
   const experiences = [
     {
       company: 'Impelox Private Limited',
@@ -63,13 +65,13 @@ export const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-24 bg-gradient-secondary">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
+    <section id="experience" className="py-24 relative" ref={ref}>
+      <div className="container mx-auto px-4">
+        <div className={`max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-              Professional Experience
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="gradient-text">Professional Experience</span>
             </h2>
             <p className="text-xl text-muted-foreground">
               Building innovative solutions across multiple industries
@@ -81,7 +83,11 @@ export const Experience = () => {
             {experiences.map((exp, index) => (
               <Card 
                 key={index}
-                className="p-8 border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-glow transition-all duration-300"
+                className="glass hover-lift hover-glow-primary p-8"
+                style={{ 
+                  animationDelay: `${index * 0.2}s`,
+                  background: 'var(--gradient-card)'
+                }}
               >
                 {/* Company Header */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 pb-6 border-b border-border/50">

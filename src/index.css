@@ -8,189 +8,59 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Theme A: Tech Minimalist */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
-    
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 262 83% 58%;
-    
-    --radius: 0.75rem;
-    
-    /* Custom design tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(282 90% 68%));
-    --gradient-secondary: linear-gradient(135deg, hsl(240 100% 95%), hsl(262 100% 98%));
-    --gradient-hero: linear-gradient(135deg, hsl(262 83% 58% / 0.1), hsl(282 90% 68% / 0.05));
-    
-    --shadow-sm: 0 1px 2px 0 hsl(240 10% 3.9% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(240 10% 3.9% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(240 10% 3.9% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(240 10% 3.9% / 0.1);
-    --shadow-glow: 0 0 30px hsl(262 83% 58% / 0.3);
-    
-    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .dark {
-    --background: 240 10% 3.9%;
+    /* CRED-Inspired Dark Theme */
+    --background: 220 16% 8%;
     --foreground: 0 0% 98%;
     
-    --card: 240 10% 7%;
+    --card: 220 16% 11%;
     --card-foreground: 0 0% 98%;
     
-    --popover: 240 10% 7%;
+    --popover: 220 16% 11%;
     --popover-foreground: 0 0% 98%;
     
-    --primary: 262 83% 58%;
+    --primary: 280 100% 70%;
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 240 3.7% 15.9%;
+    --secondary: 220 16% 16%;
     --secondary-foreground: 0 0% 98%;
     
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 220 16% 16%;
+    --muted-foreground: 240 5% 64%;
     
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
-    
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 262 83% 58%;
-    
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(282 90% 68%));
-    --gradient-secondary: linear-gradient(135deg, hsl(240 10% 10%), hsl(240 10% 7%));
-    --gradient-hero: linear-gradient(135deg, hsl(262 83% 58% / 0.15), hsl(282 90% 68% / 0.1));
-    
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.5);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.5);
-    --shadow-glow: 0 0 40px hsl(262 83% 58% / 0.4);
-  }
-
-  /* Theme D: Code Studio */
-  [data-theme="code-studio"] {
-    --background: 220 13% 8%;
-    --foreground: 142 70% 60%;
-    
-    --card: 220 13% 10%;
-    --card-foreground: 142 70% 60%;
-    
-    --popover: 220 13% 10%;
-    --popover-foreground: 142 70% 60%;
-    
-    --primary: 142 70% 60%;
-    --primary-foreground: 220 13% 8%;
-    
-    --secondary: 280 100% 70%;
-    --secondary-foreground: 220 13% 8%;
-    
-    --muted: 220 13% 15%;
-    --muted-foreground: 142 30% 50%;
-    
-    --accent: 280 100% 70%;
-    --accent-foreground: 220 13% 8%;
+    --accent: 160 100% 45%;
+    --accent-foreground: 220 16% 8%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 142 30% 25%;
-    --input: 142 30% 25%;
-    --ring: 142 70% 60%;
+    --border: 220 16% 18%;
+    --input: 220 16% 18%;
+    --ring: 280 100% 70%;
     
-    --gradient-primary: linear-gradient(135deg, hsl(142 70% 60%), hsl(280 100% 70%));
-    --gradient-secondary: linear-gradient(180deg, hsl(220 13% 10%), hsl(220 13% 15%));
-    --gradient-hero: radial-gradient(ellipse at top, hsl(142 70% 15%), transparent),
-                     radial-gradient(ellipse at bottom, hsl(280 100% 15%), transparent);
+    --radius: 1rem;
     
-    --shadow-sm: 0 1px 2px 0 rgba(142, 255, 142, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(142, 255, 142, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(142, 255, 142, 0.15);
-    --shadow-xl: 0 20px 25px -5px rgba(142, 255, 142, 0.2);
-    --shadow-glow: 0 0 30px rgba(142, 255, 142, 0.3);
+    /* CRED-style gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(280 100% 70%), hsl(260 100% 65%));
+    --gradient-accent: linear-gradient(135deg, hsl(160 100% 45%), hsl(180 100% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(280 100% 70% / 0.15), hsl(160 100% 45% / 0.1));
+    --gradient-card: linear-gradient(135deg, hsl(220 16% 13%), hsl(220 16% 11%));
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(280 100% 70% / 0.15) 0px, transparent 50%),
+                     radial-gradient(at 80% 80%, hsl(160 100% 45% / 0.15) 0px, transparent 50%);
     
-    --radius: 0.25rem;
+    /* Enhanced shadows with glow effects */
+    --shadow-sm: 0 2px 4px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 12px 24px -4px hsl(0 0% 0% / 0.5);
+    --shadow-xl: 0 24px 48px -8px hsl(0 0% 0% / 0.6);
+    --shadow-glow-primary: 0 0 40px hsl(280 100% 70% / 0.4);
+    --shadow-glow-accent: 0 0 40px hsl(160 100% 45% / 0.4);
+    
+    /* Smooth transitions */
+    --transition-base: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Theme B: Developer Dark (Neon) */
-  [data-theme="developer-dark"] {
-    --background: 220 26% 8%;
-    --foreground: 180 100% 90%;
-    
-    --card: 220 26% 10%;
-    --card-foreground: 180 100% 90%;
-    
-    --primary: 180 100% 50%;
-    --primary-foreground: 220 26% 8%;
-    
-    --secondary: 280 100% 60%;
-    --secondary-foreground: 220 26% 8%;
-    
-    --accent: 50 100% 50%;
-    --accent-foreground: 220 26% 8%;
-    
-    --gradient-primary: linear-gradient(135deg, hsl(180 100% 50%), hsl(280 100% 60%));
-    --gradient-secondary: linear-gradient(135deg, hsl(220 26% 12%), hsl(220 26% 8%));
-    --gradient-hero: linear-gradient(135deg, hsl(180 100% 50% / 0.1), hsl(280 100% 60% / 0.1));
-    
-    --shadow-glow: 0 0 40px hsl(180 100% 50% / 0.5);
-    --border: 220 26% 20%;
-    --input: 220 26% 20%;
-    --ring: 180 100% 50%;
-  }
-
-  /* Theme C: Professional Light */
-  [data-theme="professional-light"] {
-    --background: 30 40% 98%;
-    --foreground: 210 40% 15%;
-    
-    --card: 0 0% 100%;
-    --card-foreground: 210 40% 15%;
-    
-    --primary: 210 100% 40%;
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 30 40% 95%;
-    --secondary-foreground: 210 40% 15%;
-    
-    --accent: 340 75% 55%;
-    --accent-foreground: 0 0% 100%;
-    
-    --gradient-primary: linear-gradient(135deg, hsl(210 100% 40%), hsl(230 100% 55%));
-    --gradient-secondary: linear-gradient(135deg, hsl(30 40% 98%), hsl(210 40% 98%));
-    --gradient-hero: linear-gradient(135deg, hsl(210 100% 40% / 0.08), hsl(230 100% 55% / 0.05));
-    
-    --shadow-glow: 0 0 30px hsl(210 100% 40% / 0.2);
-    --border: 210 40% 85%;
-    --input: 210 40% 85%;
-    --ring: 210 100% 40%;
-  }
 }
 
 @layer base {
@@ -229,5 +99,120 @@ All colors MUST be HSL.
 
   ::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--primary) / 0.5);
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-in-left {
+    animation: slide-in-left 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slide-in-right 0.6s ease-out forwards;
+  }
+  
+  /* Hover effects */
+  .hover-lift {
+    transition: var(--transition-base);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+  }
+  
+  .hover-glow-primary:hover {
+    box-shadow: var(--shadow-glow-primary);
+  }
+  
+  .hover-glow-accent:hover {
+    box-shadow: var(--shadow-glow-accent);
+  }
+  
+  /* Glass morphism effect */
+  .glass {
+    background: hsl(var(--card) / 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-text-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

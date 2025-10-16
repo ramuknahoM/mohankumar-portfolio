@@ -1,74 +1,73 @@
-import { Card } from '@/components/ui/card';
-import { Code, Database, Server, GitBranch } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Code2, Database, Server, Boxes } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+
+const highlights = [
+  {
+    icon: Code2,
+    title: 'Frontend Excellence',
+    description: 'Mastery in React, TypeScript, and modern web technologies to create pixel-perfect, responsive interfaces.',
+  },
+  {
+    icon: Server,
+    title: 'Backend Expertise',
+    description: 'Building robust server-side applications with Node.js, Python, and scalable API architectures.',
+  },
+  {
+    icon: Database,
+    title: 'Database Design',
+    description: 'Expertise in SQL and NoSQL databases, ensuring optimal performance and data integrity.',
+  },
+  {
+    icon: Boxes,
+    title: 'DevOps & Cloud',
+    description: 'Proficient in CI/CD pipelines, containerization, and cloud platforms for seamless deployment.',
+  },
+];
 
 export const About = () => {
-  const highlights = [
-    {
-      icon: Code,
-      title: 'Frontend Excellence',
-      description: 'Expert in React.js, Angular.js, and modern UI frameworks with a focus on performance optimization'
-    },
-    {
-      icon: Server,
-      title: 'Backend Mastery',
-      description: 'Proficient in Node.js, NestJS, and Golang for building scalable microservices'
-    },
-    {
-      icon: Database,
-      title: 'Database Design',
-      description: 'Strong experience with MySQL, PostgreSQL, and efficient data modeling'
-    },
-    {
-      icon: GitBranch,
-      title: 'DevOps & CI/CD',
-      description: 'Skilled in AWS, version control systems, and Agile methodologies'
-    }
-  ];
+  const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="about" className="py-24 bg-gradient-secondary">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
+    <section id="about" className="py-24 relative" ref={ref}>
+      <div className="container mx-auto px-4">
+        <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-              About Me
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="gradient-text">About Me</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Passionate about creating efficient, scalable solutions
+              A passionate developer dedicated to building exceptional digital experiences.
+              With years of experience in full-stack development, I transform ideas into reality.
             </p>
           </div>
 
-          {/* Bio */}
-          <Card className="p-8 mb-12 border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-glow transition-all duration-300">
-            <p className="text-lg leading-relaxed text-foreground">
-              Experienced Full-Stack Developer with strong expertise in designing, developing, and optimizing systems using 
-              <span className="text-primary font-semibold"> JavaScript, Node.js, and React.js</span>. 
-              Proficient in various frameworks and database management with a deep understanding of API development. 
-              Skilled in version control (TFS, GitLab) and Agile methodologies, ensuring efficient project delivery. 
-              Adept at analyzing client requirements by translating them into technical solutions and 
-              <span className="text-primary font-semibold"> mentoring junior developers</span> for faster team growth and innovation.
-            </p>
-          </Card>
-
-          {/* Highlights Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {highlights.map((item, index) => (
-              <Card 
-                key={index}
-                className="p-6 border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-glow transition-all duration-300 hover:scale-105 group"
-              >
-                <div className="mb-4 p-3 rounded-xl bg-gradient-primary w-fit group-hover:animate-glow-pulse">
-                  <item.icon className="w-6 h-6 text-primary-foreground" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {highlights.map((highlight, index) => {
+              const Icon = highlight.icon;
+              return (
+                <Card 
+                  key={index}
+                  className="glass hover-lift hover-glow-primary group cursor-pointer"
+                  style={{ 
+                    animationDelay: `${index * 0.1}s`,
+                    background: 'var(--gradient-card)'
+                  }}
+                >
+                  <CardContent className="pt-6">
+                    <div className="mb-4 inline-flex p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-all duration-300">
+                      <Icon className="w-8 h-8 text-primary group-hover:scale-110 transition-transform duration-300" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
+                      {highlight.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {highlight.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </div>
