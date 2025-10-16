@@ -69,9 +69,9 @@ export const Projects = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="projects" className="py-24 relative" ref={ref}>
-      <div className="container mx-auto px-4">
-        <div className={`max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+    <section id="projects" className="py-24 md:py-32 relative" ref={ref}>
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-7xl">
+        <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">

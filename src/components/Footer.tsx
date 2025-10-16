@@ -5,8 +5,8 @@ export const Footer = () => {
 
   return (
     <footer className="glass border-t border-border/50" style={{ background: 'var(--gradient-card)' }}>
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-6xl mx-auto">
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-7xl py-12">
+        <div className="w-full">
           {/* Main Footer Content */}
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             {/* Brand */}

@@ -15,7 +15,7 @@ const Index = () => {
       
       <Navigation />
       
-      <main>
+      <main className="w-full">
         <Hero />
         <About />
         <Skills />

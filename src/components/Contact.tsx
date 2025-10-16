@@ -40,9 +40,9 @@ export const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-24 relative" ref={ref}>
-      <div className="container mx-auto px-4">
-        <div className={`max-w-4xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+    <section id="contact" className="py-24 md:py-32 relative" ref={ref}>
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-6xl">
+        <div className={`w-full transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
