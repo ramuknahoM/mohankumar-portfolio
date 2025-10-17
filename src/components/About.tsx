@@ -5,23 +5,23 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 const highlights = [
   {
     icon: Code2,
-    title: 'Frontend Excellence',
-    description: 'Mastery in React, TypeScript, and modern web technologies to create pixel-perfect, responsive interfaces.',
+    title: 'Frontend Mastery',
+    description: 'Crafting pixel-perfect, responsive interfaces with React, TypeScript, and modern web frameworks that deliver exceptional user experiences.',
   },
   {
     icon: Server,
-    title: 'Backend Expertise',
-    description: 'Building robust server-side applications with Node.js, Python, and scalable API architectures.',
+    title: 'Backend Architecture',
+    description: 'Engineering robust, scalable server-side solutions with Node.js, Golang, and microservices that handle millions of requests seamlessly.',
   },
   {
     icon: Database,
-    title: 'Database Design',
-    description: 'Expertise in SQL and NoSQL databases, ensuring optimal performance and data integrity.',
+    title: 'Data Engineering',
+    description: 'Designing intelligent database schemas with SQL and NoSQL systems that ensure blazing-fast performance and rock-solid data integrity.',
   },
   {
     icon: Boxes,
-    title: 'DevOps & Cloud',
-    description: 'Proficient in CI/CD pipelines, containerization, and cloud platforms for seamless deployment.',
+    title: 'Cloud & DevOps',
+    description: 'Implementing sophisticated CI/CD pipelines and cloud architectures on AWS that enable zero-downtime deployments and automatic scaling.',
   },
 ];
 
@@ -36,9 +36,9 @@ export const About = () => {
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               <span className="gradient-text">About Me</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              A passionate developer dedicated to building exceptional digital experiences.
-              With years of experience in full-stack development, I transform ideas into reality.
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Passionate about crafting innovative solutions that bridge the gap between imagination and implementation. 
+              With expertise spanning frontend elegance to backend robustness, I turn complex requirements into seamless digital experiences.
             </p>
           </div>
 

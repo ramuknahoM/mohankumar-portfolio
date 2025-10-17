@@ -24,7 +24,7 @@ export const Hero = () => {
         <div className={`max-w-4xl mx-auto text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Greeting */}
           <div className="mb-6 animate-fade-in">
-            <span className="text-accent text-lg font-medium tracking-wide">Hello, I'm</span>
+            <span className="text-accent text-lg md:text-xl font-medium tracking-wide">Hello, I'm</span>
           </div>
           
           {/* Name with gradient */}
@@ -33,14 +33,14 @@ export const Hero = () => {
           </h1>
           
           {/* Title */}
-          <h2 className="text-3xl md:text-4xl font-semibold mb-8 text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            Full-Stack Developer
+          <h2 className="text-3xl md:text-5xl font-semibold mb-8 text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+            Full-Stack Developer & Tech Innovator
           </h2>
           
           {/* Description */}
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-            Crafting exceptional digital experiences with cutting-edge technologies.
-            Specialized in building scalable web applications that make a difference.
+            Transforming complex challenges into elegant solutions. 
+            Specialized in building high-performance, scalable applications that drive real business impact.
           </p>
           
           {/* CTA Buttons */}

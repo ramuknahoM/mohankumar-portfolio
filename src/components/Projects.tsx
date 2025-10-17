@@ -77,8 +77,8 @@ export const Projects = () => {
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               <span className="gradient-text">Featured Projects</span>
             </h2>
-            <p className="text-xl text-muted-foreground">
-              Transforming ideas into production-ready solutions
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Real-world solutions built with cutting-edge technology. Each project showcases innovation, scalability, and production-grade quality.
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export const Projects = () => {
             {projects.map((project, index) => (
               <Card 
                 key={index}
-                className="glass hover-lift hover-glow-primary group cursor-pointer flex flex-col"
+                className="glass hover-lift hover-glow-primary group cursor-pointer p-6"
                 style={{ 
                   animationDelay: `${index * 0.1}s`,
                   background: 'var(--gradient-card)'
@@ -95,10 +95,12 @@ export const Projects = () => {
               >
                 {/* Project Header */}
                 <div className="mb-4">
-                  <div className="flex items-start justify-between mb-3">
-                    <Code className="w-8 h-8 text-primary group-hover:animate-glow-pulse" />
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2 rounded-lg bg-gradient-primary group-hover:animate-glow-pulse">
+                      <Code className="w-5 h-5 text-primary-foreground" />
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors leading-tight">
                     {project.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -112,7 +114,7 @@ export const Projects = () => {
                     {project.technologies.map((tech, techIndex) => (
                       <span 
                         key={techIndex}
-                        className="text-xs px-2 py-1 rounded-md bg-primary/10 text-primary border border-primary/20"
+                        className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors"
                       >
                         {tech}
                       </span>
@@ -121,15 +123,15 @@ export const Projects = () => {
                 </div>
 
                 {/* Highlights */}
-                <div className="flex-grow">
-                  <ul className="space-y-1">
+                <div className="mt-auto pt-4 border-t border-border/50">
+                  <ul className="space-y-2">
                     {project.highlights.map((highlight, hIndex) => (
                       <li 
                         key={hIndex}
-                        className="flex gap-2 text-xs text-muted-foreground"
+                        className="flex items-start gap-2 text-sm text-muted-foreground"
                       >
-                        <span className="text-primary mt-1">▸</span>
-                        <span>{highlight}</span>
+                        <span className="text-accent mt-0.5 flex-shrink-0">▸</span>
+                        <span className="leading-relaxed">{highlight}</span>
                       </li>
                     ))}
                   </ul>

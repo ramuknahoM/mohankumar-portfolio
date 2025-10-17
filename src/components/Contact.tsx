@@ -46,10 +46,10 @@ export const Contact = () => {
           {/* Section Header */}
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              <span className="gradient-text">Get In Touch</span>
+              <span className="gradient-text">Let's Connect</span>
             </h2>
-            <p className="text-xl text-muted-foreground">
-              Let's discuss how we can work together
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Have a project in mind or just want to chat? I'm always excited to collaborate on innovative ideas and challenging projects.
             </p>
           </div>
 
@@ -92,10 +92,10 @@ export const Contact = () => {
             <div className="space-y-6">
               <Card className="glass p-6 hover-glow-accent" style={{ background: 'var(--gradient-card)' }}>
                 <h3 className="text-xl font-bold mb-4 gradient-text">
-                  Let's Connect
+                  Connect With Me
                 </h3>
-                <p className="text-muted-foreground text-sm mb-6">
-                  Feel free to reach out through any of these platforms. I'm always open to discussing new opportunities and collaborations.
+                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
+                  Let's build something amazing together. Reach out through any platform below, and I'll get back to you faster than a deployed serverless function!
                 </p>
                 
                 {/* Social Links */}
