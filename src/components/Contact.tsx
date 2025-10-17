@@ -1,7 +1,7 @@
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { ContactForm } from './ContactForm';
 
 export const Contact = () => {
   const { ref, isVisible } = useScrollAnimation();
@@ -30,12 +30,12 @@ export const Contact = () => {
     {
       icon: Github,
       label: 'GitHub',
-      link: 'https://github.com'
+      link: 'https://github.com/ramuknahoM'
     },
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      link: 'https://linkedin.com'
+      link: 'https://www.linkedin.com/in/mohankumar-n-2296b0194/'
     }
   ];
 
@@ -81,45 +81,43 @@ export const Contact = () => {
             ))}
           </div>
 
-          {/* CTA Card */}
-          <Card className="glass hover-glow-primary p-8 text-center" style={{ background: 'var(--gradient-card)' }}>
-            <div className="max-w-2xl mx-auto">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Ready to start a project?
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                I'm always interested in hearing about new projects and opportunities. 
-                Whether you have a question or just want to say hi, I'll try my best to get back to you!
-              </p>
-              
-              <div className="flex flex-wrap gap-4 justify-center mb-6">
-                <Button 
-                  size="lg"
-                  onClick={() => window.location.href = 'mailto:mohannatarajan1697@gmail.com'}
-                  className="bg-gradient-primary text-primary-foreground hover:shadow-glow transition-all duration-300 hover:scale-105"
-                >
-                  <Send className="w-5 h-5 mr-2" />
-                  Send Email
-                </Button>
-              </div>
-
-              {/* Social Links */}
-              <div className="flex gap-4 justify-center pt-6 border-t border-border/50">
-                {socialLinks.map((social, index) => (
-                  <a 
-                    key={index}
-                    href={social.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-full bg-card hover:bg-primary/10 border border-border hover:border-primary transition-all duration-300 hover:scale-110 hover:shadow-glow"
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-5 h-5" />
-                  </a>
-                ))}
-              </div>
+          {/* Contact Form and Social Links */}
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Contact Form */}
+            <div className="lg:col-span-2">
+              <ContactForm />
             </div>
-          </Card>
+
+            {/* Social & Info Card */}
+            <div className="space-y-6">
+              <Card className="glass p-6 hover-glow-accent" style={{ background: 'var(--gradient-card)' }}>
+                <h3 className="text-xl font-bold mb-4 gradient-text">
+                  Let's Connect
+                </h3>
+                <p className="text-muted-foreground text-sm mb-6">
+                  Feel free to reach out through any of these platforms. I'm always open to discussing new opportunities and collaborations.
+                </p>
+                
+                {/* Social Links */}
+                <div className="space-y-3">
+                  {socialLinks.map((social, index) => (
+                    <a 
+                      key={index}
+                      href={social.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-primary/10 border border-border hover:border-primary transition-all duration-300 hover:translate-x-2 group"
+                    >
+                      <div className="p-2 rounded-lg bg-gradient-primary group-hover:animate-glow-pulse">
+                        <social.icon className="w-4 h-4 text-primary-foreground" />
+                      </div>
+                      <span className="text-sm font-medium">{social.label}</span>
+                    </a>
+                  ))}
+                </div>
+              </Card>
+            </div>
+          </div>
         </div>
       </div>
     </section>

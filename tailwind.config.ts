@@ -104,12 +104,30 @@ export default {
           "100%": { transform: "scale(1)", opacity: "1" }
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--primary) / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(var(--primary) / 0.6)" }
+          "0%, 100%": { boxShadow: "0 0 30px hsl(var(--primary) / 0.4), 0 0 60px hsl(var(--primary) / 0.2)" },
+          "50%": { boxShadow: "0 0 50px hsl(var(--primary) / 0.6), 0 0 100px hsl(var(--primary) / 0.3)" }
         },
         "float": {
           "0%, 100%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(-10px)" }
+        },
+        "gradient-shift": {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" }
+        },
+        "orb-1": {
+          "0%, 100%": { transform: "translate(0%, 0%) scale(1)" },
+          "33%": { transform: "translate(30%, 20%) scale(1.1)" },
+          "66%": { transform: "translate(-20%, 30%) scale(0.9)" }
+        },
+        "orb-2": {
+          "0%, 100%": { transform: "translate(0%, 0%) scale(1)" },
+          "33%": { transform: "translate(-30%, -20%) scale(0.9)" },
+          "66%": { transform: "translate(20%, -30%) scale(1.1)" }
+        },
+        "orb-3": {
+          "0%, 100%": { transform: "translate(0%, 0%) scale(1)" },
+          "50%": { transform: "translate(10%, -10%) scale(1.05)" }
         },
       },
       animation: {
@@ -119,8 +137,12 @@ export default {
         "fade-in-up": "fade-in-up 0.6s ease-out",
         "slide-in-right": "slide-in-right 0.5s ease-out",
         "scale-in": "scale-in 0.3s ease-out",
-        "glow-pulse": "glow-pulse 2s ease-in-out infinite",
-        "float": "float 3s ease-in-out infinite",
+        "glow-pulse": "glow-pulse 3s ease-in-out infinite",
+        "float": "float 6s ease-in-out infinite",
+        "gradient-shift": "gradient-shift 8s ease infinite",
+        "orb-1": "orb-1 20s ease-in-out infinite",
+        "orb-2": "orb-2 25s ease-in-out infinite",
+        "orb-3": "orb-3 30s ease-in-out infinite",
       },
     },
   },

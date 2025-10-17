@@ -8,52 +8,56 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* CRED-Inspired Dark Theme */
-    --background: 220 16% 8%;
+    /* Premium Dark Theme - CRED & Emergent Inspired */
+    --background: 218 23% 6%;
     --foreground: 0 0% 98%;
     
-    --card: 220 16% 11%;
+    --card: 220 20% 10%;
     --card-foreground: 0 0% 98%;
     
-    --popover: 220 16% 11%;
+    --popover: 220 20% 10%;
     --popover-foreground: 0 0% 98%;
     
-    --primary: 280 100% 70%;
+    --primary: 280 90% 65%;
     --primary-foreground: 0 0% 100%;
+    --primary-glow: 280 100% 75%;
     
-    --secondary: 220 16% 16%;
+    --secondary: 220 18% 14%;
     --secondary-foreground: 0 0% 98%;
     
-    --muted: 220 16% 16%;
-    --muted-foreground: 240 5% 64%;
+    --muted: 220 18% 15%;
+    --muted-foreground: 240 5% 65%;
     
-    --accent: 160 100% 45%;
-    --accent-foreground: 220 16% 8%;
+    --accent: 165 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 165 100% 60%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 220 16% 18%;
-    --input: 220 16% 18%;
-    --ring: 280 100% 70%;
+    --border: 220 20% 16%;
+    --input: 220 20% 16%;
+    --ring: 280 90% 65%;
     
     --radius: 1rem;
     
-    /* CRED-style gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(280 100% 70%), hsl(260 100% 65%));
-    --gradient-accent: linear-gradient(135deg, hsl(160 100% 45%), hsl(180 100% 50%));
-    --gradient-hero: linear-gradient(135deg, hsl(280 100% 70% / 0.15), hsl(160 100% 45% / 0.1));
-    --gradient-card: linear-gradient(135deg, hsl(220 16% 13%), hsl(220 16% 11%));
-    --gradient-mesh: radial-gradient(at 40% 20%, hsl(280 100% 70% / 0.15) 0px, transparent 50%),
-                     radial-gradient(at 80% 80%, hsl(160 100% 45% / 0.15) 0px, transparent 50%);
+    /* Premium gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(280 90% 65%), hsl(260 95% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(165 95% 50%), hsl(180 95% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(280 90% 65% / 0.2), hsl(165 95% 50% / 0.15));
+    --gradient-card: linear-gradient(135deg, hsl(220 20% 12%), hsl(220 20% 10%));
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(280 90% 65% / 0.2) 0px, transparent 50%),
+                     radial-gradient(at 80% 80%, hsl(165 95% 50% / 0.2) 0px, transparent 50%),
+                     radial-gradient(at 20% 80%, hsl(260 95% 60% / 0.15) 0px, transparent 50%);
     
-    /* Enhanced shadows with glow effects */
-    --shadow-sm: 0 2px 4px 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 12px 24px -4px hsl(0 0% 0% / 0.5);
-    --shadow-xl: 0 24px 48px -8px hsl(0 0% 0% / 0.6);
-    --shadow-glow-primary: 0 0 40px hsl(280 100% 70% / 0.4);
-    --shadow-glow-accent: 0 0 40px hsl(160 100% 45% / 0.4);
+    /* Enhanced shadows with premium glow effects */
+    --shadow-sm: 0 2px 6px 0 hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 4px 16px -2px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 12px 32px -4px hsl(0 0% 0% / 0.6);
+    --shadow-xl: 0 24px 64px -8px hsl(0 0% 0% / 0.7);
+    --shadow-glow-primary: 0 0 60px hsl(280 90% 65% / 0.5), 0 0 30px hsl(280 90% 65% / 0.3);
+    --shadow-glow-accent: 0 0 60px hsl(165 95% 50% / 0.5), 0 0 30px hsl(165 95% 50% / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.4);
     
     /* Smooth transitions */
     --transition-base: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);

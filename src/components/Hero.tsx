@@ -65,7 +65,7 @@ export const Hero = () => {
           {/* Social Links */}
           <div className="flex gap-6 justify-center mb-16 animate-fade-in-up" style={{ animationDelay: '1s' }}>
             <a 
-              href="https://github.com" 
+              href="https://github.com/ramuknahoM" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110 hover-glow-primary rounded-full p-3 hover:bg-primary/10"
@@ -73,7 +73,7 @@ export const Hero = () => {
               <Github className="w-6 h-6" />
             </a>
             <a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/in/mohankumar-n-2296b0194/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110 hover-glow-primary rounded-full p-3 hover:bg-primary/10"
