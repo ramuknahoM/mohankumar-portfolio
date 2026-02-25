@@ -7,23 +7,35 @@ export const Skills = () => {
   const skillCategories = [
     {
       category: 'Frontend',
-      skills: ['React.js', 'Angular.js', 'TypeScript', 'JavaScript', 'HTML/CSS']
+      skills: ['React.js', 'AngularJS', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'SCSS']
     },
     {
       category: 'Backend',
-      skills: ['Node.js', 'Nest.js', 'GoLang', 'Microservices', 'API Development']
+      skills: ['Node.js', 'NestJS', 'Express.js', 'Golang', 'Python', 'RESTful APIs', 'Microservices', 'JWT/OAuth']
     },
     {
       category: 'Database',
-      skills: ['MySQL', 'PostgreSQL', 'Database Design', 'Data Modeling']
+      skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL/NoSQL', 'Query Optimization']
     },
     {
-      category: 'DevOps & Tools',
-      skills: ['AWS', 'AWS Scheduler', 'GIT', 'GitLab', 'TFS']
+      category: 'DevOps & Cloud',
+      skills: ['AWS', 'Docker', 'CI/CD Pipelines', 'Git', 'GitLab', 'GitHub', 'TFS', 'Azure', 'GCP']
+    },
+    {
+      category: 'Security & Performance',
+      skills: ['HTTPS', 'Secure Coding', 'Error Management', 'Datadog', 'Log.iz', 'Monitoring & Alerts']
+    },
+    {
+      category: 'Testing & Tools',
+      skills: ['Jest', 'Postman', 'Swagger', 'PDFMake', 'NodeMailer', 'MCP Server', 'Webhooks']
+    },
+    {
+      category: 'Methodologies',
+      skills: ['Agile/Scrum', 'Domain-Driven Design', 'Event-Driven Design', 'SaaS Architecture', 'Modular Architecture']
     },
     {
       category: 'Emerging Tech',
-      skills: ['Generative AI', 'AI Integration', 'Prompt Engineering']
+      skills: ['AI/LLM Agents', 'Generative AI', 'Prompt Engineering', 'Serverless Solutions']
     }
   ];
 

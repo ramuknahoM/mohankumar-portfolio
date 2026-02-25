@@ -5,18 +5,48 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 export const Projects = () => {
   const projects = [
     {
+      title: 'Sports Financial Management System',
+      description: 'Full-stack system using Angular, TypeScript, Node.js, and MongoDB to manage player payments, club funds, and league compliance with interactive dashboards.',
+      technologies: ['Angular', 'TypeScript', 'Node.js', 'MongoDB'],
+      highlights: [
+        'Real-time financial dashboards',
+        'Secure access controls & monitoring',
+        'Optimized backend queries'
+      ]
+    },
+    {
       title: 'QIC Aura Insurance Portal',
-      description: 'End-to-end REST API integration between insurance portals using NestJS, featuring seamless post-payment policy synchronization and dynamic UI states for admin policy registration.',
+      description: 'End-to-end REST API integration between insurance portals using NestJS with DDD principles, featuring post-payment policy synchronization via Anoud Core Insurance API.',
       technologies: ['NestJS', 'React.js', 'PostgreSQL', 'NodeMailer', 'REST API'],
       highlights: [
-        'Improved productivity through React.js UI best practices',
+        '25% rendering performance improvement',
         'Automated document dispatch with NodeMailer',
-        'Enhanced admin workflow with dynamic UI states'
+        'DDD-based modular architecture'
+      ]
+    },
+    {
+      title: 'AI Chatbot with Social Media Integration',
+      description: 'AI-powered chatbot platform using Python, React.js, and MongoDB with MCP, integrated with WhatsApp, Instagram, LinkedIn, and Twilio for cross-platform interactions.',
+      technologies: ['Python', 'React.js', 'MongoDB', 'MCP', 'Twilio'],
+      highlights: [
+        'Multi-channel social media integration',
+        'Automated Twilio voice calls',
+        'Real-time message routing'
+      ]
+    },
+    {
+      title: 'Asami – AI Chatbot Platform',
+      description: 'Internal AI-powered chatbot enabling end-to-end software design automation — generating FRDs, ER diagrams, sequence diagrams, pseudocode, and data dictionaries from a single prompt.',
+      technologies: ['Python', 'Node.js', 'React', 'LLM/AI Models'],
+      highlights: [
+        'End-to-end design automation',
+        'LLM-powered code generation',
+        'Enterprise workflow integration'
       ]
     },
     {
       title: 'Dynamic Reporting System',
-      description: 'Fully dynamic reporting platform capturing user IP addresses, scheduling email reports with configurable mail services, templates, recipients, and timing - all controlled via dynamic configurations.',
+      description: 'Fully dynamic reporting platform with email scheduling, configurable mail services, templates, recipients, and timing — all controlled via dynamic configurations with AWS Scheduler.',
       technologies: ['Node.js', 'PostgreSQL', 'AWS Scheduler', 'Email Services'],
       highlights: [
         'Dynamic configuration management',
@@ -25,19 +55,9 @@ export const Projects = () => {
       ]
     },
     {
-      title: 'Vendor Integration Platform',
-      description: 'Scalable microservices architecture integrating multiple third-party vendor products into Salesforce ecosystem, featuring circuit breaker patterns for fault tolerance.',
-      technologies: ['Node.js', 'TypeScript', 'Salesforce API', 'Microservices'],
-      highlights: [
-        'Enhanced operational efficiency',
-        'Robust circuit breaker implementation',
-        'Seamless third-party integration'
-      ]
-    },
-    {
       title: 'Avalon Project Management',
-      description: 'Internal project management platform with clean six-layer architecture for enhanced maintainability, featuring comprehensive API design and TFS integration.',
-      technologies: ['Golang', 'React.js', 'TFS', 'REST API'],
+      description: 'Internal project management platform with clean six-layer architecture using Golang, Node.js, and React.js for enhanced maintainability and team collaboration.',
+      technologies: ['Golang', 'Node.js', 'React.js', 'TFS', 'REST API'],
       highlights: [
         'Modular six-layer architecture',
         'Clear API specifications',
@@ -45,23 +65,23 @@ export const Projects = () => {
       ]
     },
     {
+      title: 'Kapture MD',
+      description: 'Medical application with robust RESTful APIs and dynamic frontend components, featuring detailed database schema design with ER diagrams and data dictionaries.',
+      technologies: ['Golang', 'Node.js', 'React.js', 'PostgreSQL', 'REST API'],
+      highlights: [
+        'ER diagram-based design',
+        'Sample dataset validation',
+        'Thorough API testing process'
+      ]
+    },
+    {
       title: 'Win Remedy',
-      description: 'Windows application detecting unsupported 32-bit apps on Windows 11, leveraging GenAI for accelerated development and featuring cloud deployment capabilities.',
+      description: 'Windows application detecting unsupported 32-bit apps on Windows 11, leveraging GenAI-powered chatbot for accelerated system design and code generation.',
       technologies: ['Golang', 'React.js', '.NET', 'GenAI', 'Cloud'],
       highlights: [
         'AI-assisted code generation',
         'Comprehensive API documentation',
         'Cloud deployment optimization'
-      ]
-    },
-    {
-      title: 'Kapture MD',
-      description: 'Medical application with robust RESTful APIs and dynamic frontend components, featuring detailed database schema design and comprehensive testing workflows.',
-      technologies: ['Golang', 'React.js', 'PostgreSQL', 'REST API'],
-      highlights: [
-        'ER diagram-based design',
-        'Sample dataset validation',
-        'Thorough API testing process'
       ]
     }
   ];

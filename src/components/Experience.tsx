@@ -6,26 +6,50 @@ export const Experience = () => {
   const { ref, isVisible } = useScrollAnimation();
   const experiences = [
     {
+      company: 'BCT Consultancy Pvt Ltd — Orion Innovations (Client)',
+      role: 'Software Engineer',
+      period: 'Dec 2025 - Present',
+      location: 'Pondicherry',
+      projects: [
+        {
+          name: 'Sports Financial Management System',
+          achievements: [
+            'Developed the system using Angular, TypeScript, Node.js, and MongoDB to manage player payments, club funds, and league compliance',
+            'Created interactive dashboards and analytical reports using Angular components and optimized APIs for real-time financial visibility',
+            'Optimized backend services and MongoDB queries, integrated secure access controls, and implemented logging and monitoring'
+          ]
+        }
+      ]
+    },
+    {
       company: 'Impelox Private Limited',
       role: 'Full-Stack Developer',
-      period: 'Jan 2025 - Present',
+      period: 'Jan 2025 - Nov 2025',
       location: 'Pondicherry',
       projects: [
         {
           name: 'Individual Health Insurance Platform',
           achievements: [
-            'Led frontend enhancement efforts by defining and implementing React.js-based UI best practices, improving component reusability and productivity',
-            'Conducted comprehensive code reviews for AngularJS and React modules, optimizing rendering performance',
-            'Designed end-to-end REST API integration between portals using NestJS, ensuring seamless policy synchronization',
-            'Developed manual integration path leveraging NodeMailer for automated document dispatch'
+            'Designed and implemented RESTful microservices in NestJS, applying DDD principles for modular and scalable architecture',
+            'Integrated Anoud Core Insurance API for post-payment policy synchronization with secure HTTPS communication',
+            'Developed dynamic React.js UI components with reusable state management, improving rendering performance by 25%',
+            'Applied clean code practices and timely sprint delivery with CI/CD pipelines'
           ]
         },
         {
           name: 'SME - Group Insurance Portal',
           achievements: [
             'Participated in onboarding processes for reinsurers and insurers, enabling dynamic portal configuration',
-            'Supported implementation of rate plan configurations including premiums, benefits, and underwriting rules',
-            'Built fully dynamic reporting system with configurable email services and scheduling'
+            'Designed quote generation and approval microservices using Node.js event-driven architecture',
+            'Built dynamic reporting system with email scheduling and AWS Scheduler automation'
+          ]
+        },
+        {
+          name: 'AI Chatbot with Social Media Integration',
+          achievements: [
+            'Designed and developed an AI-powered chatbot using Python, React.js, and MongoDB with MCP for intelligent conversation management',
+            'Integrated WhatsApp, Instagram, LinkedIn, and Twilio for seamless cross-platform interactions',
+            'Implemented automated call initiation workflows with Twilio voice services for real-time outbound calling'
           ]
         }
       ]
@@ -33,21 +57,21 @@ export const Experience = () => {
     {
       company: 'Avasoft',
       role: 'Software Engineer',
-      period: 'Jan 2023 - Dec 2024',
+      period: 'Jan 2023 - Nov 2024',
       location: 'Chennai',
       projects: [
         {
-          name: 'Vendor Integration',
+          name: 'Asami – Intelligent Chatbot Platform',
           achievements: [
-            'Integrated third-party vendor products into Salesforce ecosystem using vendor-provided APIs',
-            'Designed robust, scalable microservices using Node.js and TypeScript with circuit breaker patterns',
-            'Improved operational efficiency and data consistency across systems'
+            'Designed and developed an internal AI-powered chatbot for enterprise software development workflows',
+            'Enabled end-to-end software design automation: FRDs, ER diagrams, sequence diagrams, pseudocode, and data dictionaries from a single prompt',
+            'Built using Python, JavaScript, Node.js, React, and LLM-based AI models'
           ]
         },
         {
           name: 'Avalon - Project Management Platform',
           achievements: [
-            'Built and maintained backend APIs using Golang and React.js',
+            'Built and maintained backend APIs using Golang, Node.js, and React.js',
             'Applied clean six-layer architecture for enhanced maintainability and scalability',
             'Managed source code using TFS for efficient version control and team coordination'
           ]
@@ -55,9 +79,9 @@ export const Experience = () => {
         {
           name: 'Kapture MD & Win Remedy',
           achievements: [
-            'Developed RESTful APIs and dynamic frontend components',
+            'Developed RESTful APIs and dynamic frontend components using Golang, Node.js, and React.js',
             'Designed database schemas with ER diagrams and data dictionaries',
-            'Leveraged GenAI-powered tools to accelerate development and code generation'
+            'Leveraged GenAI-powered chatbot to accelerate system design and code generation'
           ]
         }
       ]
